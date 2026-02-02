@@ -93,3 +93,15 @@ Copy `.env.example` to `.env`. Key variables:
 **Quality (Q1-Q6)**: Q1 (Luxury) to Q6 (Minimal finishes)
 
 Map existing DB labels: `good` → C3, `bad` → C5; apartments with detailed 1-5 scores can be averaged and mapped to C2-C6.
+
+## Model Architecture
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed model specifications.
+
+**Pipeline**: Image Quality Filter → Room Classifier → Condition/Quality Regression → Aggregation
+
+**Models** (all EfficientNet-B0 backbone):
+- Room Classifier (classification, 15 classes)
+- Image Quality Filter (regression 1-6, discards bad photos)
+- Condition Scorer (regression 1-6, Fannie Mae C-scale)
+- Quality Scorer (regression 1-6, finish quality)
