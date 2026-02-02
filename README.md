@@ -316,7 +316,22 @@ curl -X POST "http://localhost:8000/batch" \
 
 ## Dataset y Entrenamiento
 
-### Fuentes de datos
+### Fuentes de datos disponibles
+
+**Dataset existente: madrid_rooms** (ver [docs/DATASOURCES.md](docs/DATASOURCES.md))
+
+Tenemos acceso a una base de datos PostgreSQL con:
+- **~7,000 habitaciones** con ~70,000 imágenes
+- **~9,800 pisos** con ~147,000 imágenes
+- Labels existentes: `vision_condition` (good/bad), `quality_grade` (A/B/C/D)
+- Scoring detallado de apartments: walls, bathroom, kitchen, floors (1-5)
+
+```bash
+# Conexión a la BD
+DATABASE_URL=postgresql://postgres:postgres@localhost:5432/madrid_rooms
+```
+
+### Fuentes adicionales
 
 1. **Scraping de portales inmobiliarios** (con permiso/términos)
    - Idealista, Fotocasa, etc.
